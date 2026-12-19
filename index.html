@@ -260,6 +260,9 @@ header,footer{border-color:#393449}
 .feedback .btn{font-size:12px;min-height:40px;padding:5px 9px;margin:4px 0}
 .feedback .btn[aria-pressed=true]{border-color:#bfa9ff;background:#493863}
 @media(max-width:490px){.hero-actions{margin-top:12px;gap:6px}.hero-actions .demo-launch{min-height:36px;padding:6px 8px}}
+/* Deferred study has no completed minutes and can return if the student gets more time. */
+.deferred{margin-top:10px;padding:9px 11px;border:1px dashed #8f7956;border-radius:12px;background:#31283a;color:#f5dfb8;font-size:13px}
+.deferred strong{margin-inline-end:5px}
 </style>
 </head>
 <body>
@@ -294,6 +297,7 @@ header,footer{border-color:#393449}
    <div class="section-top"><div><h2 id="plan-title" tabindex="-1">خطة النهارده</h2><p class="muted" id="plan-subtitle"></p></div><span id="plan-badge" class="badge"></span></div>
    <div class="progress-band"><label for="progress">الإنجاز</label><progress id="progress" max="100" value="0"></progress><span id="progress-label"></span></div>
    <ol id="tasks" class="tasks"></ol>
+   <div id="deferred" class="deferred" hidden><strong>يتراجع لما تفضى:</strong><span id="deferred-kinds"></span></div>
    <div id="feedback" class="feedback" hidden>
     <strong>بعد ما جرّبت الدرس: بكرة نركّز على إيه؟</strong>
     <p class="muted small">هنغيّر نوع التدريب من غير ما نزود دقايق اليوم الجاي.</p>
@@ -338,7 +342,7 @@ header,footer{border-color:#393449}
  </section>
 </main>
 <footer><div class="wrap foot"><span class="foot-brand"><svg class="ico" aria-hidden="true"><use href="#logo"/></svg><strong>حتّة</strong> · المذاكرة خطوة بخطوة</span><span>من غير حساب، ومن غير تتبّع.</span></div></footer>
-<dialog id="replan-dialog" aria-labelledby="replan-title"><form id="replan-form"><h2 id="replan-title">ظبّط اللي فاضل</h2><p class="muted">اللي خلصته هيفضل محفوظ. هنرتّب المهام الباقية على قد الوقت اللي معاك.</p><div class="profile-row"><label for="replan-minutes">معاك كام دقيقة من دلوقتي؟</label><input id="replan-minutes" aria-describedby="replan-error" inputmode="numeric" maxlength="3" required dir="ltr"></div><p id="replan-error" class="error" role="alert" hidden></p><div class="actions"><button class="btn primary" type="submit">عدّل الخطة</button><button type="button" class="btn quiet" data-close="replan-dialog">إلغاء</button></div></form></dialog>
+<dialog id="replan-dialog" aria-labelledby="replan-title"><form id="replan-form"><h2 id="replan-title">ظبّط اللي فاضل</h2><p class="muted">اللي خلصته هيفضل محفوظ. هنرتّب الباقي على قد الوقت اللي معاك. لو مهمة ما وسعتش، هتفضل ظاهرة في المؤجَّل وتقدر ترجعها لو وقتك زاد.</p><div class="profile-row"><label for="replan-minutes">معاك كام دقيقة من دلوقتي؟</label><input id="replan-minutes" aria-describedby="replan-error" inputmode="numeric" maxlength="3" required dir="ltr"></div><p id="replan-error" class="error" role="alert" hidden></p><div class="actions"><button class="btn primary" type="submit">عدّل الخطة</button><button type="button" class="btn quiet" data-close="replan-dialog">إلغاء</button></div></form></dialog>
 <dialog id="replace-dialog" aria-labelledby="replace-title"><h2 id="replace-title">تبدّل خطة النهارده؟</h2><p class="muted">النهارده والأيام اللي لسه مجتش هتتبدّل. الدقايق اللي خلصتها هتفضل ظاهرة في «تقدّمي».</p><div class="actions"><button class="btn danger" id="replace-confirm" type="button">أيوه، بدّل الخطة</button><button class="btn quiet" type="button" data-close="replace-dialog">إلغاء</button></div></dialog>
 <dialog id="install-dialog" aria-labelledby="install-title"><h2 id="install-title">ثبّت حتّة على تليفونك</h2><p class="muted">على آيفون: افتح الصفحة في Safari، اضغط مشاركة، وبعدها «إضافة إلى الشاشة الرئيسية». على أندرويد: افتح قائمة المتصفح واختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية» لو الخيار ظاهر.</p><div class="actions"><button class="btn primary" type="button" data-close="install-dialog">تمام</button></div></dialog>
 <dialog class="judge" id="demo-dialog" lang="en" dir="ltr" aria-labelledby="demo-title">
@@ -381,6 +385,17 @@ function reflow(tasks, minutes) {
   const completed = tasks.filter(task => task.done);
   const open = tasks.filter(task => !task.done && task.kind !== 'break').map(task => task.kind);
   return completed.concat(makeTasks(minutes,open,!completed.some(task => task.kind === 'break')));
+}
+
+function revisePlan(tasks,deferred,minutes) {
+  // Keep track of unfinished activities that no longer fit instead of deleting them.
+  const available = tasks.concat(deferred.map(kind => ({kind,done:false,minutes:0})));
+  const resized = reflow(available,minutes);
+  const kept = resized.map(task => task.kind);
+  return {
+    tasks:resized,
+    deferred:available.filter(task => task.kind !== 'break' && !kept.includes(task.kind)).map(task => task.kind)
+  };
 }
 
 function studied(tasks) {
@@ -473,6 +488,12 @@ function validRoute(route,stage) {
     Object.hasOwn(WORKLOAD,route.familiarity) && Number.isInteger(route.limit) && route.limit >= 5 && route.limit <= 180;
 }
 
+function validDeferred(plan) {
+  if (plan.deferred === undefined) return true;
+  return Array.isArray(plan.deferred) && new Set(plan.deferred).size === plan.deferred.length &&
+    plan.deferred.every(kind => STUDY_KINDS.includes(kind) && !plan.tasks.some(task => task?.kind === kind));
+}
+
 function loadDays() {
   try {
     const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
@@ -480,7 +501,7 @@ function loadDays() {
     const valid = Object.entries(raw).filter(([key,plan]) => /^\d{4}-\d{2}-\d{2}$/.test(key) &&
       plan && typeof plan.subject === 'string' && typeof plan.topic === 'string' &&
       Number.isSafeInteger(plan.archived) && plan.archived >= 0 && Array.isArray(plan.tasks) &&
-      (!plan.route || validRoute(plan.route,plan.stage)) && plan.tasks.length <= 4 && plan.tasks.every(task => task && Object.hasOwn(ACTIVITY,task.kind) &&
+      (!plan.route || validRoute(plan.route,plan.stage)) && validDeferred(plan) && plan.tasks.length <= 4 && plan.tasks.every(task => task && Object.hasOwn(ACTIVITY,task.kind) &&
         Number.isInteger(task.minutes) && task.minutes >= 5 && task.minutes <= 180 && typeof task.done === 'boolean'));
     return Object.fromEntries(valid);
   } catch (error) {
@@ -571,7 +592,7 @@ function drawTask(plan,task,index,isExample) {
     save();
     draw();
     $('tasks').querySelectorAll('button')[index]?.focus({preventScroll:true});
-    if (plan.tasks.every(item => item.done)) tell('عاش! خلّصت خطة النهارده.');
+    if (plan.tasks.every(item => item.done)) tell(plan.deferred?.length ? 'عاش! خلّصت اللي كان في الخطة. المؤجّل ظاهر لو وقتك زاد.' : 'عاش! خلّصت خطة النهارده.');
   });
   row.append(graphic,copy,time,check);
   return row;
@@ -586,10 +607,13 @@ function drawPlan() {
   $('progress').value = progress;
   $('progress-label').textContent = `${ar(done)} من ${ar(plan.tasks.length)}`;
   $('plan-subtitle').textContent = [plan.subject,plan.topic,`${ar(total)} دقيقة`].filter(Boolean).join(' · ');
-  $('plan-badge').textContent = !current ? 'مثال' : progress === 100 ? 'اكتملت' : 'خطتك';
+  const deferred = plan.deferred || [];
+  $('plan-badge').textContent = !current ? 'مثال' : progress < 100 ? 'خطتك' : deferred.length ? 'تمّ المجدول' : 'اكتملت';
   $('plan-badge').classList.toggle('live',Boolean(current));
   $('tasks').replaceChildren(...plan.tasks.map((task,index) => drawTask(plan,task,index,!current)));
-  $('replan-open').disabled = !current || !plan.tasks.some(task => !task.done && task.kind !== 'break');
+  $('deferred').hidden = !deferred.length;
+  $('deferred-kinds').textContent = deferred.map(kind => ACTIVITY[kind].name).join('، ');
+  $('replan-open').disabled = !current || (!deferred.length && !plan.tasks.some(task => !task.done && task.kind !== 'break'));
   $('make-plan').querySelector('span').textContent = current ? 'بدّل الخطة' : 'اعمل خطتي';
 }
 
@@ -769,7 +793,8 @@ $('replace-confirm').addEventListener('click',() => {
 $('replan-open').addEventListener('click',() => {
   if (refreshDate() || !nowPlan()) return;
   showError('replan-error');
-  $('replan-minutes').value = ar(nowPlan().tasks.filter(item => !item.done).reduce((sum,item) => sum+item.minutes,0));
+  const openMinutes = nowPlan().tasks.filter(item => !item.done).reduce((sum,item) => sum+item.minutes,0);
+  $('replan-minutes').value = ar(openMinutes || 15);
   $('replan-dialog').showModal();
   $('replan-minutes').select();
 });
@@ -784,7 +809,9 @@ $('replan-form').addEventListener('submit',event => {
     return;
   }
   const plan = nowPlan();
-  plan.tasks = reflow(plan.tasks,remaining);
+  const revised = revisePlan(plan.tasks,plan.deferred || [],remaining);
+  plan.tasks = revised.tasks;
+  plan.deferred = revised.deferred;
   save();
   $('replan-dialog').close();
   draw();
