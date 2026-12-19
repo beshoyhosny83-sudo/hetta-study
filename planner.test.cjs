@@ -29,3 +29,40 @@ const remaining=reflow(day,60);
 assert.equal(remaining.filter(task=>task.kind==='break').length,1);
 assert.equal(studied(remaining),day[0].minutes);
 console.log('Pass: 528 minute-budget cases plus completed-task and break handling');
+
+const {makeRoute} = runInNewContext(planner+'\n({makeRoute})');
+const sums = route => Array.from(route.sessions,day => day.reduce((sum,task)=>sum+task.minutes,0));
+assert.deepEqual(sums(makeRoute('new',3,90)),[55,35,25]);
+assert.deepEqual(sums(makeRoute('some',3,90)),[40,25,15]);
+assert.deepEqual(sums(makeRoute('review',3,90)),[25,15,10]);
+assert.deepEqual(sums(makeRoute('new',3,12)),[12,12,12]);
+assert.equal(makeRoute('new',3,12).sessions[1][0].kind,'recall');
+assert.equal(makeRoute('new',3,12).expected,115);
+for (const level of ['new','some','review']) for (const count of [1,3]) {
+  for (let limit=5; limit<=180; limit++) {
+    const route = makeRoute(level,count,limit);
+    assert.equal(route.sessions.length,count);
+    assert(sums(route).every(minutes=>minutes>=5 && minutes<=limit));
+  }
+}
+console.log('Pass: 1,056 multi-day and single-day workload caps across all three familiarity levels');
+
+const {focusTasks} = runInNewContext(planner+'\n({focusTasks})');
+for (let limit=5; limit<=180; limit++) {
+  const route = makeRoute('new',3,limit);
+  for (const original of route.sessions) for (const focus of ['recall','practice']) {
+    const before = JSON.stringify(original);
+    const tuned = focusTasks(original,focus);
+    assert.equal(tuned.reduce((sum,task)=>sum+task.minutes,0),original.reduce((sum,task)=>sum+task.minutes,0));
+    assert(tuned.every(task=>task.minutes>=5));
+    assert.equal(JSON.stringify(original),before);
+  }
+}
+const tomorrow = makeRoute('new',3,45).sessions[1];
+const focused = focusTasks(tomorrow,'recall');
+assert.equal(focused[0].minutes,tomorrow[0].minutes+5);
+assert.equal(focused[1].minutes,tomorrow[1].minutes-5);
+tomorrow[1].done = true;
+const flagged = focusTasks(tomorrow,'recall');
+assert.equal(JSON.stringify(flagged[1]),JSON.stringify(tomorrow[1]));
+console.log('Pass: 1,056 feedback cases preserve minutes, minimum duration and input');

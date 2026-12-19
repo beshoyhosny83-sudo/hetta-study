@@ -1,7 +1,7 @@
 // Cache only this app's own shell. Study records live in localStorage, not this cache.
 const SCOPE = self.registration.scope;
 const CACHE_PREFIX = 'hetta:' + SCOPE + ':';
-const CACHE = CACHE_PREFIX + 'v1';
+const CACHE = CACHE_PREFIX + 'v3';
 const SHELL = ['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png']
   .map(path => new URL(path,SCOPE).href);
 

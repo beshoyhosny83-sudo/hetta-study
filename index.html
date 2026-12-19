@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f8f6ef">
+<meta name="theme-color" content="#10101b">
 <meta name="description" content="حتّة، خطة مذاكرة مرنة لطلاب الثانوي في مصر. قسّم وقتك، سجّل إنجازك، وعدّل المتبقي لو يومك اتغيّر.">
 <title>حتّة | خطة مذاكرة على قد يومك</title>
 <link rel="manifest" href="./manifest.webmanifest">
@@ -166,6 +166,100 @@ dialog .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .progress-band{gap:7px;padding:8px}
 }
 
+/* V2: dark notebook, restrained movement, and a clear reading order on phones. */
+:root{color-scheme:dark;--paper:#10101b;--card:#191827;--ink:#f3f0fd;--muted:#bbb5cf;--line:#49445d;--blue:#c7bbff;--deep:#f2edff;--lilac:#30284b;--lime:#defb9a;--green:#a4efbb;--shadow:0 12px 45px #07060f66}
+body{background:radial-gradient(ellipse at 48% 0,#211743 0,transparent 580px),var(--paper)}
+header,footer{border-color:#393449}
+.top{min-height:74px}
+.brand-mark{background:linear-gradient(135deg,#dac5ff,#a48aff);color:#25183e;box-shadow:0 2px 20px #9d80f24d}
+.top-nav{display:flex;gap:24px;align-items:center;margin-inline:auto}
+.top-nav a{font-size:14px;font-weight:700;color:var(--muted);text-decoration:none}
+.mobile-progress{display:none}
+.top-nav a:hover{color:white;text-decoration:underline;text-underline-offset:5px}
+.hero{background:radial-gradient(circle at 21% 42%,#563693 0,transparent 39%),linear-gradient(116deg,#221741,#211838 55%,#181128);border:1px solid #705b9d;min-height:325px;box-shadow:0 12px 50px #0d0823a6}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(140deg,#baa3ff1f 0 1px,transparent 1px 22px);mask-image:linear-gradient(90deg,#000,transparent 70%);pointer-events:none}
+.hero .kicker{color:var(--lime)}
+.hero h1 span{color:var(--lime)}
+.hero h1{letter-spacing:-.045em}
+.hero-link{padding:8px 12px;border:1px solid #ccb7ff75;background:#261a46;border-radius:10px;text-decoration:none}
+.hero-link:hover{background:#493074}
+.hero-copy,.plan,.setup,.route,.history{animation:arrive .48s cubic-bezier(.2,.7,.35,1) both}
+.diagram svg{filter:drop-shadow(0 15px 23px #13092796);animation:float 4s ease-in-out infinite alternate}
+@keyframes float{from{transform:translateY(1px) rotate(-1deg)}to{transform:translateY(-8px) rotate(1deg)}}
+@keyframes arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}}
+.card{border-color:#3c354e;padding:24px}
+.btn,.preset,.check{transition:background-color .17s,border-color .17s}
+.primary{background:#c7b7ff;color:#241644}
+.primary:hover{background:#e1d6ff}
+.quiet{color:var(--ink);background:#1c192b}
+.quiet:hover{background:#3c3157}
+.connection:before{background:#8df5a3;box-shadow:0 0 10px #8df5a36f}
+.progress-band{color:var(--ink)}
+.progress-band progress,.progress-band progress::-webkit-progress-bar{background:#4a3d6d}
+.badge{background:#32294f;color:#e1d6ff}
+.badge.live{background:#1f3d36;color:#adf2c0}
+.task{border-color:#3c3650;background:#201d31}
+.task.done{background:#1d302e;border-color:#396155}
+.task[data-kind=break]{background:#30293b}
+.taskicon{background:#3f305e;color:#d3c0ff}
+.task[data-kind=practice] .taskicon{background:#4c2e3b;color:#ffbfae}
+.task[data-kind=recall] .taskicon{background:#314436;color:#b6e48b}
+.task[data-kind=break] .taskicon{background:#483d35;color:#f6db9a}
+.check{background:#171522;color:#b7aed0;border-color:#625876}
+.check[aria-pressed=true]{color:#19322a;background:#bcf2c3;border-color:#a4efbb}
+.rescue{border-color:#435277;background:#242b42}
+.rescue p,.rescue-text .ico{color:#c3d7f8}
+.profile-row input,.profile-row select,.number-row input,.preset{background:#1e1a2d;color:var(--ink);border-color:var(--line)}
+.profile-row input::placeholder{color:#b0a9c2}
+.preset[aria-pressed=true]{background:#382d59;color:#eee7ff;border-color:#af9bed}
+.error{color:#ffb5ac}
+.bar-rail{background:#342b4b}
+.bar{background:#9580d2;transition:height .22s}
+.toast:not(:empty){background:#d3c5ff;color:#241644}
+:focus-visible{outline-color:#e9b378}
+.grid{align-items:start}
+.plan{grid-column:1;grid-row:1}
+.stack{grid-column:2;grid-row:1 / span 2}
+.route{grid-column:1;grid-row:2}
+.history{margin-top:18px;scroll-margin-top:20px}
+.route-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;gap:8px;margin:0;padding:0}
+.route-item{border:1px solid var(--line);border-radius:13px;padding:10px 12px;min-width:0;background:#201c32}
+.route-item.current{border-color:#937ccf;background:#302547}
+.route-item strong,.route-item span{display:block;overflow-wrap:anywhere}
+.route-item strong{font-size:14px}
+.route-item span{font-size:12px;color:var(--muted)}
+.route-note{color:var(--muted);font-size:12px;margin-top:10px;min-height:19px}
+.route-badge{background:#3a3157;color:#e1d6ff}
+.depth-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.depth-grid .profile-row input,.depth-grid .profile-row select{font-size:13px;padding-inline:7px}
+.history-columns{display:grid;grid-template-columns:1fr 1.15fr;gap:22px;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}
+.stat{padding:10px;border:1px solid var(--line);border-radius:13px;background:#201c32}
+.stat dt{font-size:12px;color:var(--muted)}
+.stat dd{font-weight:900;color:var(--blue);font-size:26px;margin:0;line-height:1.3}
+.week-chart{margin:0}
+@media(max-width:820px){.top-nav{gap:12px}.hero{min-height:260px}.card{padding:18px}.plan,.route,.stack{grid-column:auto}.plan{grid-row:2}.route{grid-row:3}.history-columns{grid-template-columns:1fr;gap:16px}.route-item{padding:8px}.route-item strong{font-size:13px}}
+@media(max-width:490px){.top-nav{display:none}.mobile-progress{display:inline;font-size:12px;font-weight:700;text-underline-offset:3px}.hero{min-height:0}.hero .diagram{top:14px;opacity:.48}.card{padding:15px}.depth-grid .profile-row select{font-size:12px}.history .section-top{margin-bottom:12px}}
+/* The judge demo is separate from the student's actual records. */
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:19px}
+.hero-actions .hero-link{margin-top:0}
+.demo-launch{border-color:#8276a7;color:#f1ebff;background:transparent;font-size:13px;min-height:38px}
+.demo-launch:hover{background:#46366d}
+.judge{max-width:min(600px,calc(100% - 24px));direction:ltr;text-align:left}
+.judge .section-top{margin-bottom:9px}
+.judge .badge{font-size:11px}
+.judge-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:14px 0}
+.judge-card{padding:8px;border-radius:10px;background:var(--lilac);border:1px solid var(--line)}
+.judge-card strong,.judge-card span{display:block}
+.judge-card span{font-size:11px;color:var(--muted)}
+.judge-log{background:#171526;color:var(--muted);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;min-height:60px}
+.judge .actions{align-items:center}
+.feedback{margin-top:10px;color:var(--ink);background:#28233a;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.feedback p{margin:4px 0}
+.feedback .btn{font-size:12px;min-height:40px;padding:5px 9px;margin:4px 0}
+.feedback .btn[aria-pressed=true]{border-color:#bfa9ff;background:#493863}
+@media(max-width:490px){.hero-actions{margin-top:12px;gap:6px}.hero-actions .demo-launch{min-height:36px;padding:6px 8px}}
 </style>
 </head>
 <body>
@@ -182,10 +276,10 @@ dialog .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
  <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
 </svg>
-<header><div class="wrap top"><a href="#main" class="brand" aria-label="حتّة، الشاشة الرئيسية"><span class="brand-mark"><svg class="ico" aria-hidden="true"><use href="#logo"/></svg></span>حتّة</a><div class="top-actions"><span id="connection" class="connection" hidden></span><button id="install" class="btn quiet" type="button"><svg class="ico" aria-hidden="true"><use href="#download"/></svg>تثبيت</button></div></div></header>
+<header><div class="wrap top"><a href="#main" class="brand" aria-label="حتّة، الشاشة الرئيسية"><span class="brand-mark"><svg class="ico" aria-hidden="true"><use href="#logo"/></svg></span>حتّة</a><nav class="top-nav" aria-label="أقسام حتّة"><a href="#setup">الخطة</a><a href="#route">الجدول</a><a href="#my-progress">تقدّمي</a></nav><div class="top-actions"><span id="connection" class="connection" hidden></span><button id="install" class="btn quiet" type="button"><svg class="ico" aria-hidden="true"><use href="#download"/></svg>تثبيت</button></div></div></header>
 <main id="main" class="wrap">
  <section class="hero" aria-labelledby="hero-title">
-  <div class="hero-copy"><p class="kicker">رفيق مذاكرة لطلاب الثانوي في مصر</p><h1 id="hero-title">ذاكر على قد يومك<span>.</span></h1><p>اختار المادة والوقت اللي معاك. حتّة تقسّمهم لخطة تنفع تتعمل، ولو يومك اتغيّر، عدّل اللي فاضل من غير ما تبدأ من الصفر.</p><a class="hero-link" href="#setup"><svg class="ico" aria-hidden="true"><use href="#arrow"/></svg>ابدأ خطة النهارده</a></div>
+  <div class="hero-copy"><p class="kicker">رفيق مذاكرة لطلاب الثانوي في مصر</p><h1 id="hero-title">ذاكر على قد يومك<span>.</span></h1><p>عندك درس تقيل؟ وزّعه على ٣ أيام: افهمه، ثبّته، واختبر نفسك. ولو يومك اتغيّر، عدّل الباقي من غير ما تبدأ من الصفر.</p><div class="hero-actions"><a class="hero-link" href="#setup"><svg class="ico" aria-hidden="true"><use href="#arrow"/></svg>ابدأ خطة النهارده</a><button id="demo-open" type="button" class="btn quiet demo-launch" lang="en" dir="ltr">2-min demo</button></div></div>
   <div class="diagram" aria-hidden="true"><svg viewBox="0 0 360 250" xmlns="http://www.w3.org/2000/svg">
     <defs><pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#c6b8ff" opacity=".32"/></pattern></defs>
     <rect x="17" y="10" width="325" height="226" rx="30" fill="url(#dots)"/>
@@ -194,36 +288,65 @@ dialog .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
     <path d="M283 46v27m-14-13h28M63 171v20m-10-10h20" stroke="#e5fb99" stroke-width="2.6" stroke-linecap="round"/><circle cx="305" cy="175" r="4" fill="#e5fb99"/><circle cx="55" cy="78" r="4" fill="#edbfab"/>
   </svg></div>
  </section>
- <div class="dated"><span class="eyebrow">مساحة مذاكرتك</span><span class="date"><svg class="ico" aria-hidden="true"><use href="#calendar"/></svg><time id="today-date"></time></span></div>
+ <div class="dated"><span class="eyebrow">مساحة مذاكرتك</span><span class="date"><svg class="ico" aria-hidden="true"><use href="#calendar"/></svg><time id="today-date"></time></span><a class="mobile-progress" href="#my-progress">تقدّمي</a></div>
  <div class="grid">
   <section class="card plan" aria-labelledby="plan-title">
    <div class="section-top"><div><h2 id="plan-title" tabindex="-1">خطة النهارده</h2><p class="muted" id="plan-subtitle"></p></div><span id="plan-badge" class="badge"></span></div>
    <div class="progress-band"><label for="progress">الإنجاز</label><progress id="progress" max="100" value="0"></progress><span id="progress-label"></span></div>
    <ol id="tasks" class="tasks"></ol>
+   <div id="feedback" class="feedback" hidden>
+    <strong>بعد ما جرّبت الدرس: بكرة نركّز على إيه؟</strong>
+    <p class="muted small">هنغيّر نوع التدريب من غير ما نزود دقايق اليوم الجاي.</p>
+    <button type="button" class="btn quiet feedback-choice" data-focus="recall" aria-pressed="false">لسّه بنسى</button>
+    <button type="button" class="btn quiet feedback-choice" data-focus="practice" aria-pressed="false">محتاج تطبيق</button>
+    <p id="feedback-result" class="muted small" aria-live="polite"></p>
+   </div>
    <div class="rescue"><div class="rescue-text"><svg class="ico" aria-hidden="true"><use href="#bolt"/></svg><div><strong>يومك اتغيّر؟</strong><p>خلّي اللي خلصته زي ما هو وعدّل وقت الباقي.</p></div></div><button id="replan-open" class="btn quiet" type="button">ظبّط الباقي</button></div>
   </section>
+   <section class="card route" id="route" aria-labelledby="route-title">
+    <div class="section-top"><div><h2 id="route-title">الجدول</h2><p class="muted">راجع اللي اتعلّمته من غير ما تحشره كله في يوم.</p></div><span id="route-mode" class="badge route-badge"></span></div>
+    <ol id="route-days" class="route-list"></ol><p class="route-note" id="route-note"></p>
+   </section>
   <div class="stack">
    <section class="card setup" id="setup" aria-labelledby="setup-title">
     <div class="section-top"><div><h2 id="setup-title">اعمل خطتك</h2><p class="muted">مادة واحدة، ووقت تقدر تلتزم بيه.</p></div></div>
     <form id="setup-form">
      <div class="profile-row"><label for="subject">هتذاكر إيه؟</label><select id="subject" name="subject"><option>رياضيات</option><option>عربي</option><option>إنجليزي</option><option>فيزياء</option><option>كيمياء</option><option>أحياء</option><option>تاريخ</option><option>جغرافيا</option><option>فلسفة ومنطق</option><option>مادة تانية</option></select></div>
      <div class="profile-row"><label for="topic">درس أو وحدة <span class="small muted">(اختياري)</span></label><input id="topic" maxlength="55" placeholder="مثال: الدوال" autocomplete="off"></div>
-     <fieldset class="time-group"><legend>فاضي قد إيه النهارده؟</legend><div class="presets"><button type="button" class="preset" data-minutes="25" aria-pressed="false">٢٥ دقيقة</button><button type="button" class="preset" data-minutes="45" aria-pressed="true">٤٥ دقيقة</button><button type="button" class="preset" data-minutes="90" aria-pressed="false">٩٠ دقيقة</button></div><div class="number-row"><label class="sr-only" for="minutes">عدد الدقائق، من ٥ لـ١٨٠</label><input id="minutes" aria-describedby="setup-error" inputmode="numeric" value="٤٥" maxlength="3" required dir="ltr"><span aria-hidden="true">دقيقة</span></div><p id="setup-error" class="error" role="alert" hidden></p></fieldset>
+     <div class="depth-grid">
+      <div class="profile-row"><label for="familiarity">الدرس عامل إيه؟</label><select id="familiarity"><option value="new">أول مرة</option><option value="some" selected>فاهم شوية</option><option value="review">مراجعة</option></select></div>
+      <div class="profile-row"><label for="horizon">توزّع على كام يوم؟</label><select id="horizon"><option value="1">يوم واحد</option><option value="3" selected>٣ أيام</option></select></div>
+     </div>
+     <fieldset class="time-group"><legend>أقصى وقت تقدر تذاكره في اليوم؟</legend><div class="presets"><button type="button" class="preset" data-minutes="25" aria-pressed="false">٢٥ دقيقة</button><button type="button" class="preset" data-minutes="45" aria-pressed="true">٤٥ دقيقة</button><button type="button" class="preset" data-minutes="90" aria-pressed="false">٩٠ دقيقة</button></div><div class="number-row"><label class="sr-only" for="minutes">عدد الدقائق، من ٥ لـ١٨٠</label><input id="minutes" aria-describedby="setup-error" inputmode="numeric" value="٤٥" maxlength="3" required dir="ltr"><span aria-hidden="true">دقيقة</span></div><p id="setup-error" class="error" role="alert" hidden></p></fieldset>
      <button id="make-plan" class="btn primary wide" type="submit"><svg class="ico" aria-hidden="true"><use href="#bolt"/></svg><span>اعمل خطتي</span></button><p class="form-note">من ٥ إلى ١٨٠ دقيقة. مش محتاج تعمل حساب.</p>
     </form>
    </section>
-   <section class="card history" aria-labelledby="history-title">
-    <div class="section-top"><div><h2 id="history-title">آخر ٧ أيام</h2><p class="muted">دقايق المذاكرة اللي علّمت عليها، من غير الفُسح.</p></div></div>
-    <div class="week-summary"><strong id="week-total">٠</strong><span class="muted">دقيقة مذاكرة</span></div><ol id="week-chart" class="week-chart"></ol>
-    <p class="privacy"><svg class="ico" aria-hidden="true"><use href="#lock"/></svg><span id="privacy-copy">الخطة والإنجاز محفوظين في المتصفح ده بس.</span></p>
-   </section>
   </div>
  </div>
+ <section class="card history" id="my-progress" aria-labelledby="history-title">
+  <div class="section-top"><div><h2 id="history-title">تقدّمي</h2><p class="muted">آخر ٧ أيام. الدقايق المنجزة بس، من غير الفُسح.</p></div><span class="badge route-badge">سجلي الحقيقي</span></div>
+  <div class="history-columns">
+   <dl class="stats">
+    <div class="stat"><dt>إجمالي دقايق المذاكرة</dt><dd id="week-total">٠</dd></div>
+    <div class="stat"><dt>أيام ذاكرت فيها من ٧</dt><dd id="week-active">٠</dd></div>
+    <div class="stat"><dt>متوسط يوم مذاكرة</dt><dd id="week-average">٠</dd></div>
+    <div class="stat"><dt>أكتر دقايق في يوم</dt><dd id="week-peak">٠</dd></div>
+   </dl>
+   <ol id="week-chart" class="week-chart"></ol>
+  </div>
+  <p class="privacy"><svg class="ico" aria-hidden="true"><use href="#lock"/></svg><span id="privacy-copy">الخطة والإنجاز محفوظين في المتصفح ده بس.</span></p>
+ </section>
 </main>
 <footer><div class="wrap foot"><span class="foot-brand"><svg class="ico" aria-hidden="true"><use href="#logo"/></svg><strong>حتّة</strong> · المذاكرة خطوة بخطوة</span><span>من غير حساب، ومن غير تتبّع.</span></div></footer>
 <dialog id="replan-dialog" aria-labelledby="replan-title"><form id="replan-form"><h2 id="replan-title">ظبّط اللي فاضل</h2><p class="muted">اللي خلصته هيفضل محفوظ. هنرتّب المهام الباقية على قد الوقت اللي معاك.</p><div class="profile-row"><label for="replan-minutes">معاك كام دقيقة من دلوقتي؟</label><input id="replan-minutes" aria-describedby="replan-error" inputmode="numeric" maxlength="3" required dir="ltr"></div><p id="replan-error" class="error" role="alert" hidden></p><div class="actions"><button class="btn primary" type="submit">عدّل الخطة</button><button type="button" class="btn quiet" data-close="replan-dialog">إلغاء</button></div></form></dialog>
-<dialog id="replace-dialog" aria-labelledby="replace-title"><h2 id="replace-title">تبدّل خطة النهارده؟</h2><p class="muted">الخطة القديمة هتتبدّل، لكن دقايق المذاكرة اللي خلصتها هتفضل ظاهرة في آخر ٧ أيام.</p><div class="actions"><button class="btn danger" id="replace-confirm" type="button">أيوه، بدّل الخطة</button><button class="btn quiet" type="button" data-close="replace-dialog">إلغاء</button></div></dialog>
+<dialog id="replace-dialog" aria-labelledby="replace-title"><h2 id="replace-title">تبدّل خطة النهارده؟</h2><p class="muted">النهارده والأيام اللي لسه مجتش هتتبدّل. الدقايق اللي خلصتها هتفضل ظاهرة في «تقدّمي».</p><div class="actions"><button class="btn danger" id="replace-confirm" type="button">أيوه، بدّل الخطة</button><button class="btn quiet" type="button" data-close="replace-dialog">إلغاء</button></div></dialog>
 <dialog id="install-dialog" aria-labelledby="install-title"><h2 id="install-title">ثبّت حتّة على تليفونك</h2><p class="muted">على آيفون: افتح الصفحة في Safari، اضغط مشاركة، وبعدها «إضافة إلى الشاشة الرئيسية». على أندرويد: افتح قائمة المتصفح واختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية» لو الخيار ظاهر.</p><div class="actions"><button class="btn primary" type="button" data-close="install-dialog">تمام</button></div></dialog>
+<dialog class="judge" id="demo-dialog" lang="en" dir="ltr" aria-labelledby="demo-title">
+ <div class="section-top"><div><h2 id="demo-title">When a study plan meets real life</h2><p class="muted">A two-minute tryout using the real planner. Nothing here changes your saved study data.</p></div><span class="badge" id="demo-step"></span></div>
+ <div class="judge-grid" id="demo-days"></div>
+ <p class="judge-log" id="demo-log" role="status" aria-live="polite"></p>
+ <div class="actions"><button id="demo-next" class="btn primary" type="button"></button><button type="button" class="btn quiet" data-close="demo-dialog">Close</button></div>
+</dialog>
 <p id="notice" class="toast" role="status" aria-live="polite"></p>
 <script>
 // The planner is pure: it never reads the clock, storage, or the page.
@@ -264,6 +387,49 @@ function studied(tasks) {
   return tasks.filter(task => task.done && task.kind !== 'break').reduce((sum,task) => sum+task.minutes,0);
 }
 
+// Familiarity changes the estimated workload, not a student's ability score.
+const WORKLOAD = {
+  new: {label:'درس جديد', minutes:[55,35,25]},
+  some: {label:'فاهم شوية', minutes:[40,25,15]},
+  review: {label:'مراجعة', minutes:[25,15,10]}
+};
+const STAGES = [
+  {name:'افهم وطبّق', kinds:['review','practice']},
+  {name:'ثبّت الفكرة', kinds:['recall','practice']},
+  {name:'اختبر نفسك', kinds:['practice','recall']}
+];
+
+function makeRoute(familiarity,dayCount,limit) {
+  const estimate = WORKLOAD[familiarity].minutes;
+  const expected = estimate.reduce((sum,minutes) => sum+minutes,0);
+  const budgets = dayCount === 1 ? [expected] : estimate;
+  return {
+    expected,
+    sessions: budgets.map((minutes,index) => {
+      const available = Math.min(limit,minutes);
+      if (dayCount === 1) return makeTasks(available,['review','practice','recall']);
+      const kinds = STAGES[index].kinds;
+      return makeTasks(available,available < 15 ? kinds.slice(0,1) : kinds);
+    })
+  };
+}
+
+// Change tomorrow's emphasis without increasing time or touching completed work.
+function focusTasks(tasks,focus) {
+  const updated = tasks.map(task => ({...task}));
+  const spare = updated.find(task => !task.done && (task.kind === 'practice' || task.kind === 'recall') && task.kind !== focus);
+  const target = updated.find(task => !task.done && task.kind === focus);
+  if (!spare) return updated;
+  if (!target) {
+    spare.kind = focus;
+  } else {
+    const shift = Math.min(5,spare.minutes-5);
+    spare.minutes -= shift;
+    target.minutes += shift;
+  }
+  return updated;
+}
+
 // The page has one save slot per local date. Old plans only feed the week chart.
 const $ = id => document.getElementById(id);
 const STORAGE_KEY = 'hetta.days.v1';
@@ -281,7 +447,7 @@ const SUBJECT_NOTES = {
 };
 const numbers = new Intl.NumberFormat('ar-EG');
 const ar = value => numbers.format(value);
-const example = {subject:'رياضيات', topic:'الدوال', archived:0, tasks:makeTasks(45,STUDY_KINDS)};
+const example = {subject:'رياضيات', topic:'الدوال', archived:0, stage:0, tasks:makeRoute('some',3,45).sessions[0]};
 let date = dateKey(new Date());
 let canSave = true;
 let days = loadDays();
@@ -294,6 +460,19 @@ function dateKey(day) {
   return parts.map(value => String(value).padStart(2,'0')).join('-');
 }
 
+function localDay(key,offset = 0) {
+  const [year,month,day] = key.split('-').map(Number);
+  // Construct a local date so day boundaries don't move at UTC midnight.
+  return new Date(year,month-1,day+offset,12);
+}
+
+function validRoute(route,stage) {
+  const validCount = route.count === 1 || route.count === 3;
+  const validStage = route.count === 1 ? stage === -1 : Number.isInteger(stage) && stage >= 0 && stage < 3;
+  return validCount && validStage && /^\d{4}-\d{2}-\d{2}$/.test(route.start) &&
+    Object.hasOwn(WORKLOAD,route.familiarity) && Number.isInteger(route.limit) && route.limit >= 5 && route.limit <= 180;
+}
+
 function loadDays() {
   try {
     const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
@@ -301,7 +480,7 @@ function loadDays() {
     const valid = Object.entries(raw).filter(([key,plan]) => /^\d{4}-\d{2}-\d{2}$/.test(key) &&
       plan && typeof plan.subject === 'string' && typeof plan.topic === 'string' &&
       Number.isSafeInteger(plan.archived) && plan.archived >= 0 && Array.isArray(plan.tasks) &&
-      plan.tasks.length <= 4 && plan.tasks.every(task => task && Object.hasOwn(ACTIVITY,task.kind) &&
+      (!plan.route || validRoute(plan.route,plan.stage)) && plan.tasks.length <= 4 && plan.tasks.every(task => task && Object.hasOwn(ACTIVITY,task.kind) &&
         Number.isInteger(task.minutes) && task.minutes >= 5 && task.minutes <= 180 && typeof task.done === 'boolean'));
     return Object.fromEntries(valid);
   } catch (error) {
@@ -353,6 +532,8 @@ function icon(name) {
 }
 
 function taskNote(kind,plan) {
+  if (plan.stage === 1 && kind === 'recall') return 'ابدأ من الذاكرة: اكتب ٣ حاجات فاكرها قبل ما تفتح الكتاب.';
+  if (plan.stage === 2 && kind === 'practice') return 'حلّ تمرين جديد من غير مساعدة وبعدين صحّحه بنفسك.';
   if (kind === 'review') return plan.topic ? `اقرأ «${plan.topic}» من كتابك واكتب أهم نقطتين بأسلوبك.` : 'اقرأ من كتابك واكتب أهم نقطتين بأسلوبك.';
   if (kind === 'practice') return SUBJECT_NOTES[plan.subject] || 'جرّب سؤال أو مثال من الدرس من غير ما تبصّ في الحل.';
   if (kind === 'recall') return 'اقفل الكتاب. اكتب اللي فاكره وعلّم على اللي لسه محتاج مراجعة.';
@@ -412,6 +593,40 @@ function drawPlan() {
   $('make-plan').querySelector('span').textContent = current ? 'بدّل الخطة' : 'اعمل خطتي';
 }
 
+function drawRoute() {
+  const plan = nowPlan();
+  const exampleRoute = makeRoute('some',3,45);
+  const savedRoute = plan?.route;
+  const isRoute = savedRoute?.count === 3;
+  const isExample = !plan;
+  const weekday = new Intl.DateTimeFormat('ar-EG',{weekday:'long'});
+  const start = isRoute ? savedRoute.start : date;
+  const length = isRoute || isExample ? 3 : 1;
+  const rows = [];
+  let total = 0;
+  for (let index = 0; index < length; index++) {
+    const day = localDay(start,index);
+    const key = dateKey(day);
+    const tasks = isExample ? exampleRoute.sessions[index] : days[key]?.tasks || [];
+    const minutes = tasks.reduce((sum,task) => sum+task.minutes,0);
+    total += minutes;
+    const row = document.createElement('li');
+    row.className = key === date ? 'route-item current' : 'route-item';
+    const title = document.createElement('strong');
+    const dayLabel = document.createElement('span');
+    title.textContent = length === 1 ? 'جلسة واحدة' : STAGES[index].name;
+    dayLabel.textContent = `${key === date ? 'النهارده' : weekday.format(day)} · ${ar(minutes)} د`;
+    row.append(title,dayLabel);
+    rows.push(row);
+  }
+  const expected = savedRoute?.expected || (isExample ? exampleRoute.expected : total);
+  const level = WORKLOAD[savedRoute?.familiarity]?.label || (isExample ? WORKLOAD.some.label : '');
+  const parts = [level,`المقترح ${ar(expected)} د`, `المجدول ${ar(total)} د`].filter(Boolean);
+  $('route-mode').textContent = isExample ? 'مثال' : length > 1 ? '٣ أيام' : 'يوم واحد';
+  $('route-days').replaceChildren(...rows);
+  $('route-note').textContent = parts.join(' · ') + (total < expected ? ' · المتاح أقل من المقترح، فركّزنا على الأهم.' : '');
+}
+
 function drawWeek() {
   const week = [];
   for (let offset = 6; offset >= 0; offset--) {
@@ -421,7 +636,12 @@ function drawWeek() {
     week.push({day,minutes:plan ? studied(plan.tasks)+plan.archived : 0,today:offset===0});
   }
   const max = Math.max(1,...week.map(item => item.minutes));
-  $('week-total').textContent = ar(week.reduce((sum,item) => sum+item.minutes,0));
+  const total = week.reduce((sum,item) => sum+item.minutes,0);
+  const active = week.filter(item => item.minutes > 0).length;
+  $('week-total').textContent = ar(total);
+  $('week-active').textContent = ar(active);
+  $('week-average').textContent = ar(active ? Math.round(total/active) : 0);
+  $('week-peak').textContent = ar(Math.max(0,...week.map(item => item.minutes)));
   $('week-chart').replaceChildren(...week.map(item => {
     const li = document.createElement('li');
     const name = item.day.toLocaleDateString('ar-EG',{weekday:'short'});
@@ -448,12 +668,46 @@ function drawWeek() {
   }));
 }
 
+function nextRoute() {
+  const plan = nowPlan();
+  if (!plan || plan.route?.count !== 3 || !plan.tasks.some(task => task.done && task.kind !== 'break')) return null;
+  const next = days[dateKey(localDay(date,1))];
+  return next?.route?.start === plan.route.start ? next : null;
+}
+
+function drawFeedback() {
+  const next = nextRoute();
+  $('feedback').hidden = !next;
+  if (!next) return;
+  for (const button of document.querySelectorAll('[data-focus]')) {
+    button.setAttribute('aria-pressed',String(button.dataset.focus === next.focus));
+  }
+  const recall = next.tasks.find(task => task.kind === 'recall')?.minutes || 0;
+  const practice = next.tasks.find(task => task.kind === 'practice')?.minutes || 0;
+  $('feedback-result').textContent = next.focus ? `اليوم الجاي: استرجاع ${ar(recall)} د، تطبيق ${ar(practice)} د. نفس الوقت الكلي.` : '';
+}
+
+for (const button of document.querySelectorAll('[data-focus]')) button.addEventListener('click',() => {
+  if (refreshDate()) return;
+  const next = nextRoute();
+  if (!next) return;
+  const {familiarity,count,limit} = next.route;
+  // Always start from the original next-day plan, so repeated taps don't stack shifts.
+  const base = makeRoute(familiarity,count,limit).sessions[next.stage];
+  next.tasks = focusTasks(base,button.dataset.focus);
+  next.focus = button.dataset.focus;
+  save();
+  drawFeedback();
+});
+
 function draw() {
   const today = $('today-date');
   today.dateTime = date;
   today.textContent = new Date().toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'});
   $('privacy-copy').textContent = canSave ? 'الخطة والإنجاز محفوظين في المتصفح ده بس.' : 'المتصفح مش سامح بالحفظ. الخطة هتضيع لو قفلت الصفحة أو عملت تحديث.';
   drawPlan();
+  drawRoute();
+  drawFeedback();
   drawWeek();
 }
 
@@ -467,10 +721,14 @@ function refreshDate() {
   return true;
 }
 
-function activate(plan) {
+function activate(plans) {
   const previous = nowPlan();
-  plan.archived = previous ? previous.archived+studied(previous.tasks) : 0;
-  days[date] = plan;
+  const archived = previous ? previous.archived+studied(previous.tasks) : 0;
+  // Replacing a series does not rewrite the days whose dates already passed.
+  for (const key of Object.keys(days)) if (key >= date) delete days[key];
+  days[date] = plans[0];
+  days[date].archived = archived;
+  for (let index = 1; index < plans.length; index++) days[dateKey(localDay(date,index))] = plans[index];
   save();
   draw();
   $('plan-title').focus();
@@ -487,11 +745,18 @@ $('setup-form').addEventListener('submit',event => {
     return;
   }
   showError('setup-error');
-  const plan = {subject:$('subject').value,topic:$('topic').value.trim(),archived:0,tasks:makeTasks(minutes,STUDY_KINDS)};
-  if (nowPlan()) {
-    newPlan = plan;
+  const familiarity = $('familiarity').value;
+  const count = Number($('horizon').value);
+  const route = makeRoute(familiarity,count,minutes);
+  const plans = route.sessions.map((tasks,index) => ({
+    subject:$('subject').value, topic:$('topic').value.trim(), archived:0, tasks,
+    stage:count === 3 ? index : -1,
+    route:{start:date,count,familiarity,expected:route.expected,limit:minutes}
+  }));
+  if (Object.keys(days).some(key => key >= date)) {
+    newPlan = plans;
     $('replace-dialog').showModal();
-  } else activate(plan);
+  } else activate(plans);
 });
 
 $('replace-confirm').addEventListener('click',() => {
@@ -545,7 +810,11 @@ if (loaded) {
   $('subject').value = loaded.subject;
   $('topic').value = loaded.topic;
   // Replanning can take the whole day beyond 180 min; the next plan still has that cap.
-  $('minutes').value = ar(Math.min(180,loaded.tasks.reduce((sum,item) => sum+item.minutes,0)));
+  $('minutes').value = ar(loaded.route?.limit || Math.min(180,loaded.tasks.reduce((sum,item) => sum+item.minutes,0)));
+  if (loaded.route && WORKLOAD[loaded.route.familiarity]) {
+    $('familiarity').value = loaded.route.familiarity;
+    $('horizon').value = String(loaded.route.count);
+  }
 }
 updatePresets();
 draw();
@@ -556,6 +825,52 @@ window.addEventListener('storage',event => {
     refreshDate();
     draw();
   }
+});
+
+// Three short interactions on a separate in-memory sample; the real app's functions run.
+let step = 0;
+let sample;
+function drawDemo() {
+  const labels = ['Today','Tomorrow','Day 3'];
+  const total = tasks => tasks.reduce((sum,item) => sum+item.minutes,0);
+  $('demo-step').textContent = `${Math.min(step+1,4)} / 4`;
+  $('demo-days').replaceChildren(...sample.map((tasks,index) => {
+    const card = document.createElement('div');
+    const title = document.createElement('strong');
+    const detail = document.createElement('span');
+    card.className = 'judge-card';
+    title.textContent = `${total(tasks)} min`;
+    detail.textContent = labels[index];
+    card.append(title,detail);
+    return card;
+  }));
+  const work = studied(sample[0]);
+  const recall = sample[1].find(task => task.kind === 'recall')?.minutes || 0;
+  const notes = [
+    "A new physics lesson suggests 115 min. Your cap is 45 min/day, so only 105 fit. The planner shows the 10-min shortfall.",
+    `${work} min finished. Now something comes up. You have only 12 more minutes to study today.`,
+    `Today is now ${work} completed + 12 remaining. Tomorrow and Day 3 kept their original time. You still don't recall the lesson well.`,
+    `Tomorrow still has 35 min, now with ${recall} min of recall. Five minutes moved from practice to recall; already-completed work never changed.`
+  ];
+  $('demo-log').textContent = notes[step];
+  $('demo-next').textContent = ['Finish the first task','I only have 12 min left','Give tomorrow more recall','Restart demo'][step];
+}
+function resetDemo() {
+  step = 0;
+  sample = makeRoute('new',3,45).sessions;
+  drawDemo();
+}
+$('demo-open').addEventListener('click',() => {
+  resetDemo();
+  $('demo-dialog').showModal();
+});
+$('demo-next').addEventListener('click',() => {
+  step += 1;
+  if (step === 1) sample[0][0].done = true;
+  if (step === 2) sample[0] = reflow(sample[0],12);
+  if (step === 3) sample[1] = focusTasks(sample[1],'recall');
+  if (step > 3) resetDemo();
+  else drawDemo();
 });
 
 function offlineBadge() {
